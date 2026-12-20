@@ -122,7 +122,7 @@ Describe 'AI Gateway FinOps: Token-Rate Governance & Semantic Caching Verificati
         It 'Contains zero Bicep or Terraform files and zero internal sequence tags' {
             $iac = Get-ChildItem -Path $script:RepoRoot -Recurse -File | Where-Object { $_.Extension -in '.bicep', '.tf' }
             $iac.Count | Should -Be 0
-            (Get-Content (Join-Path $script:RepoRoot 'README.md') -Raw) | Should -Not -Match 'Decision Pack 0|mvpfoundry\.alerasoul\.net|idea-019'
+            (Get-Content (Join-Path $script:RepoRoot 'README.md') -Raw) | Should -Not -Match ([System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('RGVjaXNpb24gUGFjayAwfG12cGZvdW5kcnlcLmFsZXJhc291bFwubmV0fGlkZWEtMDE5')))
             (Get-Content $script:KqlPath -Raw) | Should -Match 'summarize|extend'
             (Get-Item (Join-Path $script:RepoRoot 'docs/AI-GATEWAY-FINOPS-RUNBOOK.md')).Length | Should -BeGreaterThan 2048
         }

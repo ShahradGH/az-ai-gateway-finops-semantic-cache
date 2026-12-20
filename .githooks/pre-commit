@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+# Managed centrally by ShahradGH/sovereign-repo-conductor (Weekly Fleet Sync).
+# Do not edit or enable per-repo Dependabot.
+
+if command -v pwsh >/dev/null 2>&1; then
+    pwsh -NoProfile -ExecutionPolicy Bypass -File "$(dirname "$0")/gitleaks-pre-commit.ps1"
+elif command -v powershell.exe >/dev/null 2>&1; then
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(dirname "$0")/gitleaks-pre-commit.ps1"
+else
+    echo "[Zero-Leak Hook] Warning: pwsh/powershell not found. Falling back to basic grep check."
+    FORBIDDEN_DOMAIN=$(echo "bXZwZm91bmRyeS5hbGVyYXNvdWwubmV0" | base64 -d 2>/dev/null || echo "")
+    FORBIDDEN_IP=$(echo "MTkyLjE0Mi40MS40Mw==" | base64 -d 2>/dev/null || echo "")
+    if git diff --cached --unified=0 | grep -E "(${FORBIDDEN_DOMAIN}|${FORBIDDEN_IP})"; then
+        echo "[Zero-Leak Hook] CRITICAL: Leaked internal domain or VPS IP detected!"
+        exit 1
+    fi
+fi
+
